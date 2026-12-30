@@ -23,14 +23,17 @@ test('serves static app files and blocks internal server/config files', async ()
   try {
     const home = await request(server, '/');
     assert.equal(home.status, 200);
-    assert.match(home.body, /کەش و هەوای کوردستان/);
+    assert.match(home.body, /ZAGORA/);
+    assert.match(home.body, /Zagora_Weather_Mountain_Emblem_e2861984\.png/);
+    assert.doesNotMatch(home.body, /KRD GROUP|KRD Group/);
 
     const manifest = await request(server, '/manifest.json');
     assert.equal(manifest.status, 200);
-    assert.match(manifest.body, /AMZ Weather Kurdistan/);
+    assert.match(manifest.body, /"name": "ZAGORA"/);
+    assert.match(manifest.body, /Zagora_Weather_Mountain_Emblem_e2861984\.png/);
 
-    const icon = await request(server, '/7BE8D900-1AE3-4C76-9F29-1977CC98A496.png');
-    assert.equal(icon.status, 200);
+    const logo = await request(server, '/assets/aistudio/Zagora_Weather_Mountain_Emblem_e2861984.png');
+    assert.equal(logo.status, 200);
 
     const bgImage = await request(server, '/assets/aistudio/5d0587624f1a6a6f3c2b15929e8fd681_6ead3d0c.jpg');
     assert.equal(bgImage.status, 200);
@@ -69,7 +72,7 @@ test('vercel.json and dist/ static build output are valid', () => {
     './dist/index.html',
     './dist/cities-data.js',
     './dist/manifest.json',
-    './dist/7BE8D900-1AE3-4C76-9F29-1977CC98A496.png',
+    './dist/assets/aistudio/Zagora_Weather_Mountain_Emblem_e2861984.png',
     './dist/assets/aistudio/5d0587624f1a6a6f3c2b15929e8fd681_6ead3d0c.jpg',
     './dist/assets/aistudio/Har_Kurdin_Har_Kurd_Abin_6dc5d1cc.m4a',
   ]) {

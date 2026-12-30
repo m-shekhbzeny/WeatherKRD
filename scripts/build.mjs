@@ -36,6 +36,7 @@ const REQUIRED_OUTPUTS = [
   '7BE8D900-1AE3-4C76-9F29-1977CC98A496.png',
   'assets/aistudio/5d0587624f1a6a6f3c2b15929e8fd681_6ead3d0c.jpg',
   'assets/aistudio/Har_Kurdin_Har_Kurd_Abin_6dc5d1cc.m4a',
+  'assets/aistudio/Zagora_Weather_Mountain_Emblem_e2861984.png',
 ];
 
 for (const relPath of REQUIRED_OUTPUTS) {
