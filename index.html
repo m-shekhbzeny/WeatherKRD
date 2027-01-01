@@ -8,10 +8,16 @@
 <meta property="og:title" content="ZAGORA — کەش و هەوای کوردستان">
 <meta property="og:description" content="ZAGORA — پێشبینی کەش و هەوای ڕاستەوخۆ، کاتژمێرانە و هەفتانە بۆ هەولێر و شارەکانی کوردستانی گەورە">
 <meta property="og:image" content="/assets/aistudio/Zagora_Weather_Mountain_Emblem_e2861984.png">
-<link rel="manifest" href="manifest.json">
-<link rel="icon" type="image/png" href="/assets/aistudio/Zagora_Weather_Mountain_Emblem_e2861984.png">
-<link rel="apple-touch-icon" href="/assets/aistudio/Zagora_Weather_Mountain_Emblem_e2861984.png">
+<link rel="manifest" href="/manifest.json">
+<link rel="icon" type="image/png" sizes="192x192" href="/icons/pwa-192x192.png">
+<link rel="apple-touch-icon" sizes="180x180" href="/icons/apple-touch-icon.png">
 <meta name="theme-color" content="#0B1522">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="ZAGORA">
+<meta name="application-name" content="ZAGORA">
+<meta name="msapplication-TileColor" content="#0A1829">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Noto+Naskh+Arabic:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
@@ -181,8 +187,43 @@ body{
 .top-actions{
   display:flex;
   align-items:center;
-  gap:12px;
+  gap:10px;
   flex-shrink:0;
+}
+.install-btn{
+  border:1px solid rgba(245,204,112,.58);
+  background:rgba(245,204,112,.14);
+  border-radius:999px;
+  color:var(--gold-bright);
+  font-family:var(--font-ckb);
+  font-size:13px;
+  font-weight:700;
+  padding:8px 15px;
+  min-height:40px;
+  cursor:pointer;
+  display:inline-flex;
+  align-items:center;
+  gap:7px;
+  white-space:nowrap;
+  flex-shrink:0;
+  box-shadow:0 4px 14px rgba(0,0,0,.22), inset 0 1px 0 rgba(255,248,230,.14);
+  transition:transform .18s var(--ease), background .18s var(--ease), border-color .18s var(--ease), color .18s var(--ease);
+}
+.install-btn[hidden]{display:none}
+.install-btn:hover{
+  background:rgba(245,204,112,.25);
+  border-color:var(--gold-bright);
+  color:var(--ink-white);
+  transform:translateY(-1px);
+}
+.install-btn:active{transform:translateY(0)}
+.install-btn:focus-visible{
+  outline:2px solid var(--gold-bright);
+  outline-offset:2px;
+}
+.install-btn.is-ready{
+  background:rgba(245,204,112,.22);
+  border-color:var(--gold-bright);
 }
 .refresh-btn{
   border:1px solid rgba(245,204,112,.6);
@@ -1228,11 +1269,15 @@ footer{
 
 @media(max-width:760px){
   .bg-photo img{object-position:center 18%}
-  .topbar-inner{padding:10px 16px;gap:12px}
+  .topbar-inner{padding:10px 14px;gap:8px}
   .top-nav{display:none}
-  .brand-wordmark{font-size:15.5px}
+  .brand{gap:8px}
+  .brand-wordmark{font-size:15px}
+  .brand-wordmark span{display:none}
   .brand-emblem{width:34px;height:34px}
-  .refresh-btn{padding:7px 14px;font-size:12.5px}
+  .top-actions{gap:7px}
+  .install-btn{padding:7px 11px;font-size:12px;min-height:38px;gap:5px}
+  .refresh-btn{padding:7px 12px;font-size:12px;min-height:38px;gap:5px}
   #app{padding:24px 16px 76px}
   .hero-grid{padding-top:84px;margin-bottom:32px}
   .feat{padding:22px 18px 18px}
@@ -1405,6 +1450,182 @@ footer{
   outline-offset:2px;
 }
 
+/* Cross-Platform App Install Modal (iOS, Android, Windows) */
+.install-modal{
+  max-width:448px;
+  text-align:right;
+  padding:28px 24px 22px;
+}
+.install-modal-head{
+  display:flex;
+  align-items:center;
+  gap:13px;
+  margin-bottom:16px;
+  padding-left:38px;
+}
+.install-modal-logo{
+  width:52px;
+  height:52px;
+  border-radius:14px;
+  overflow:hidden;
+  border:1.5px solid rgba(245,204,112,.62);
+  background:#0A1829;
+  flex-shrink:0;
+  box-shadow:0 8px 22px rgba(0,0,0,.38);
+}
+.install-modal-logo img{
+  width:100%;
+  height:100%;
+  object-fit:cover;
+  display:block;
+}
+.install-modal-title{
+  font-size:20px;
+  font-weight:700;
+  color:var(--ink-white);
+  line-height:1.25;
+}
+.install-modal-sub{
+  font-size:12.5px;
+  color:var(--gold-bright);
+  margin-top:3px;
+}
+.install-tabs{
+  display:grid;
+  grid-template-columns:repeat(3, 1fr);
+  gap:8px;
+  margin-bottom:16px;
+  background:rgba(255,255,255,.04);
+  border:1px solid rgba(255,255,255,.1);
+  border-radius:14px;
+  padding:5px;
+}
+.install-tab{
+  border:1px solid transparent;
+  background:transparent;
+  color:var(--ink-soft);
+  font-family:var(--font-editorial);
+  font-size:13.5px;
+  font-weight:600;
+  padding:9px 8px;
+  min-height:40px;
+  border-radius:10px;
+  cursor:pointer;
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  gap:6px;
+  transition:background .18s var(--ease), color .18s var(--ease), border-color .18s var(--ease);
+}
+.install-tab:hover{
+  color:var(--ink-white);
+  background:rgba(255,255,255,.06);
+}
+.install-tab[aria-selected="true"]{
+  background:linear-gradient(180deg, rgba(245,204,112,.26) 0%, rgba(186,132,45,.34) 100%);
+  border-color:rgba(245,204,112,.72);
+  color:var(--gold-bright);
+  box-shadow:0 4px 14px rgba(0,0,0,.22);
+}
+.install-tab:focus-visible{
+  outline:2px solid var(--gold-bright);
+  outline-offset:2px;
+}
+.install-panel{
+  background:rgba(255,255,255,.04);
+  border:1px solid rgba(255,255,255,.1);
+  border-radius:16px;
+  padding:16px 16px 14px;
+  margin-bottom:16px;
+}
+.install-panel-title{
+  font-size:15.5px;
+  font-weight:700;
+  color:var(--ink-white);
+  margin-bottom:3px;
+}
+.install-panel-sub{
+  font-size:12.5px;
+  color:var(--ink-muted);
+  margin-bottom:13px;
+}
+.install-steps{
+  list-style:none;
+  display:flex;
+  flex-direction:column;
+  gap:10px;
+}
+.install-steps li{
+  display:flex;
+  align-items:flex-start;
+  gap:10px;
+  font-size:13.5px;
+  color:var(--ink-ivory);
+  line-height:1.55;
+}
+.install-step-num{
+  width:24px;
+  height:24px;
+  border-radius:50%;
+  background:rgba(245,204,112,.2);
+  border:1px solid rgba(245,204,112,.55);
+  color:var(--gold-bright);
+  font-family:var(--font-editorial);
+  font-size:12.5px;
+  font-weight:700;
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  flex-shrink:0;
+  margin-top:2px;
+}
+.install-native-wrap{
+  margin-bottom:12px;
+}
+.install-native-wrap[hidden]{display:none}
+.install-status-note{
+  font-size:12.5px;
+  color:var(--gold-bright);
+  text-align:center;
+  margin-bottom:10px;
+}
+.install-status-note[hidden]{display:none}
+
+/* Offline Connectivity Indicator */
+.offline-pill{
+  position:fixed;
+  bottom:22px;
+  right:22px;
+  z-index:48;
+  display:inline-flex;
+  align-items:center;
+  gap:8px;
+  padding:8px 14px;
+  border-radius:999px;
+  background:rgba(146,64,14,.92);
+  border:1px solid rgba(251,191,36,.65);
+  color:#FEF3C7;
+  font-family:var(--font-ckb);
+  font-size:12.5px;
+  font-weight:600;
+  box-shadow:0 10px 26px rgba(0,0,0,.38);
+  backdrop-filter:blur(12px);
+}
+.offline-pill[hidden]{display:none}
+.offline-dot{
+  width:8px;
+  height:8px;
+  border-radius:50%;
+  background:#FBBF24;
+  flex-shrink:0;
+}
+@media(max-width:760px){
+  .install-modal{padding:24px 18px 18px}
+  .install-tabs{gap:5px}
+  .install-tab{font-size:12.5px;padding:8px 4px}
+  .offline-pill{bottom:66px;right:14px;left:14px;justify-content:center}
+}
+
 @media(prefers-reduced-motion:reduce){
   *{animation-duration:.001ms !important;animation-iteration-count:1 !important;transition-duration:.001ms !important}
   html{scroll-behavior:auto}
@@ -1444,6 +1665,14 @@ footer{
     </nav>
 
     <div class="top-actions">
+      <button class="install-btn" id="installAppBtn" type="button" aria-label="دابەزاندنی ئەپی ZAGORA بۆ iOS و Android و Windows">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+          <polyline points="7 10 12 15 17 10"/>
+          <line x1="12" y1="15" x2="12" y2="3"/>
+        </svg>
+        <span id="installBtnText">دابەزاندنی ئەپ</span>
+      </button>
       <button class="refresh-btn" id="refBtn" type="button" onclick="refreshAll()">
         <span class="spin" id="spinIcon" aria-hidden="true">
           <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
@@ -1559,33 +1788,53 @@ footer{
   <span class="music-txt" id="musicTxt">موزیک</span>
 </button>
 
-<!-- Launch Song Prompt -->
-<div class="music-modal-backdrop" id="musicPrompt" hidden>
-  <div class="music-modal" role="dialog" aria-modal="true" aria-labelledby="musicModalTitle">
-    <button class="music-modal-close" id="musicPromptClose" type="button" aria-label="داخستن">
+<!-- Cross-Platform App Install Modal (Android, iOS, Windows) -->
+<div class="music-modal-backdrop" id="installModal" hidden>
+  <div class="music-modal install-modal" role="dialog" aria-modal="true" aria-labelledby="installModalTitle">
+    <button class="music-modal-close" id="installModalClose" type="button" aria-label="داخستنی پەنجەرەی دابەزاندن">
       <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
         <line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/>
       </svg>
     </button>
-    <div class="music-modal-emblem" aria-hidden="true">
-      <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-        <path d="M9 18V5l12-2v13"/>
-        <circle cx="6" cy="18" r="3"/>
-        <circle cx="18" cy="16" r="3"/>
-      </svg>
+    <div class="install-modal-head">
+      <div class="install-modal-logo">
+        <img src="/icons/pwa-192x192.png" alt="ZAGORA">
+      </div>
+      <div>
+        <h2 class="install-modal-title" id="installModalTitle">دابەزاندنی ئەپی ZAGORA</h2>
+        <p class="install-modal-sub">بۆ Android و iOS و Windows</p>
+      </div>
     </div>
-    <h2 class="music-modal-title" id="musicModalTitle">گۆرانیەکە پێ بکە</h2>
-    <p class="music-modal-sub">بۆ ئەزموونێکی جوانتر لەگەڵ ZAGORA — کەش و هەوای کوردستان</p>
-    <div class="music-modal-actions">
-      <button class="music-modal-play" id="musicPromptPlay" type="button">
-        <svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-          <polygon points="6 4 20 12 6 20 6 4"/>
+
+    <div class="install-tabs" id="installTabs" role="tablist" aria-label="هەڵبژاردنی سیستەمی ئامێر"></div>
+
+    <div class="install-native-wrap" id="installNativeWrap" hidden>
+      <button class="music-modal-play" id="installNativeBtn" type="button">
+        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+          <polyline points="7 10 12 15 17 10"/>
+          <line x1="12" y1="15" x2="12" y2="3"/>
         </svg>
-        <span>پێکردنی گۆرانیەکە</span>
+        <span>دابەزاندنی ڕاستەوخۆ</span>
       </button>
-      <button class="music-modal-skip" id="musicPromptSkip" type="button">نەخێر</button>
     </div>
+
+    <div class="install-panel" role="tabpanel" id="installPanel">
+      <div class="install-panel-title" id="installGuideTitle"></div>
+      <div class="install-panel-sub" id="installGuideSub"></div>
+      <ol class="install-steps" id="installStepsList"></ol>
+    </div>
+
+    <div class="install-status-note" id="installStatusNote" hidden></div>
+
+    <button class="music-modal-skip" id="installModalDone" type="button">داخستن</button>
   </div>
+</div>
+
+<!-- Offline Indicator -->
+<div class="offline-pill" id="offlineBanner" role="status" aria-live="polite" hidden>
+  <span class="offline-dot" aria-hidden="true"></span>
+  <span>دۆخی بێ ئینتەرنێت — داتای پاشەکەوتکراو پیشان دەدرێت</span>
 </div>
 
 <script type="module">
@@ -1597,6 +1846,14 @@ import {
   buildBatchUrl,
   formatWeeklyForecast,
 } from '/cities-data.js';
+import {
+  INSTALL_PLATFORMS,
+  detectPlatform,
+  getDefaultInstallTab,
+  isStandaloneDisplay,
+  getInstallActionState,
+  getPlatformSteps,
+} from '/pwa-install.js';
 
 const WMO={
   0:{d:'ئاسمانی ڕوون',t:'sun'},1:{d:'بەشێک ڕوون',t:'partly'},
@@ -1981,11 +2238,7 @@ function initBgMusic(){
   const audio=document.getElementById('bgMusic');
   const btn=document.getElementById('musicBtn');
   const ico=document.getElementById('musicIco');
-  const promptEl=document.getElementById('musicPrompt');
-  const promptPlay=document.getElementById('musicPromptPlay');
-  const promptSkip=document.getElementById('musicPromptSkip');
-  const promptClose=document.getElementById('musicPromptClose');
-  if(!audio||!btn||!ico)return{ showPrompt(){} };
+  if(!audio||!btn||!ico)return;
 
   audio.loop=true;
   audio.volume=0.65;
@@ -2004,21 +2257,6 @@ function initBgMusic(){
     ico.innerHTML=playing?iconPlaying:iconPaused;
   }
 
-  function hidePrompt(){
-    if(!promptEl||promptEl.hidden)return;
-    promptEl.classList.remove('open');
-    setTimeout(()=>{ promptEl.hidden=true; }, 260);
-  }
-
-  function showPrompt(){
-    if(!promptEl||!audio.paused)return;
-    promptEl.hidden=false;
-    requestAnimationFrame(()=>{
-      promptEl.classList.add('open');
-      promptPlay?.focus();
-    });
-  }
-
   function startMusic(){
     userPaused=false;
     try{
@@ -2033,31 +2271,8 @@ function initBgMusic(){
     }
   }
 
-  promptPlay?.addEventListener('click',()=>{
-    startMusic();
-    hidePrompt();
-  });
-
-  function dismissPrompt(){
-    userPaused=true;
-    hidePrompt();
-    syncUi();
-  }
-
-  promptSkip?.addEventListener('click', dismissPrompt);
-  promptClose?.addEventListener('click', dismissPrompt);
-  promptEl?.addEventListener('click',(e)=>{
-    if(e.target===promptEl)dismissPrompt();
-  });
-  document.addEventListener('keydown',(e)=>{
-    if(e.key==='Escape'&&promptEl&&!promptEl.hidden){
-      dismissPrompt();
-    }
-  });
-
   btn.addEventListener('click',()=>{
     if(audio.paused){
-      hidePrompt();
       startMusic();
     }else{
       userPaused=true;
@@ -2075,11 +2290,176 @@ function initBgMusic(){
   });
 
   syncUi();
-  return{ showPrompt };
+}
+
+function initPwaInstall(){
+  const installBtn=document.getElementById('installAppBtn');
+  const installBtnText=document.getElementById('installBtnText');
+  const modal=document.getElementById('installModal');
+  const modalClose=document.getElementById('installModalClose');
+  const modalDone=document.getElementById('installModalDone');
+  const tabsWrap=document.getElementById('installTabs');
+  const nativeWrap=document.getElementById('installNativeWrap');
+  const nativeBtn=document.getElementById('installNativeBtn');
+  const guideTitle=document.getElementById('installGuideTitle');
+  const guideSub=document.getElementById('installGuideSub');
+  const stepsList=document.getElementById('installStepsList');
+  const statusNote=document.getElementById('installStatusNote');
+  const offlineBanner=document.getElementById('offlineBanner');
+
+  if('serviceWorker' in navigator){
+    navigator.serviceWorker.register('/sw.js', { scope: '/' }).catch(()=>{});
+  }
+
+  function syncOnline(){
+    if(offlineBanner){
+      offlineBanner.hidden=navigator.onLine!==false;
+    }
+  }
+  window.addEventListener('online', syncOnline);
+  window.addEventListener('offline', syncOnline);
+  syncOnline();
+
+  if(!installBtn||!modal||!tabsWrap)return;
+
+  const detected=detectPlatform(
+    navigator.userAgent,
+    navigator.platform,
+    navigator.maxTouchPoints
+  );
+  let activeTab=getDefaultInstallTab(detected);
+  let deferredPrompt=null;
+  let installed=isStandaloneDisplay(
+    window.matchMedia?window.matchMedia.bind(window):null,
+    window.navigator.standalone
+  );
+
+  function syncInstallButton(){
+    const st=getInstallActionState({
+      platform: detected,
+      isInstalled: installed,
+      hasDeferredPrompt: Boolean(deferredPrompt),
+    });
+    installBtn.hidden=!st.visible;
+    installBtn.classList.toggle('is-ready', st.mode==='native-prompt');
+    if(installBtnText)installBtnText.textContent=st.buttonLabel;
+    if(nativeWrap){
+      nativeWrap.hidden=!(deferredPrompt&&(activeTab==='android'||activeTab==='windows'));
+    }
+  }
+
+  function renderInstallModalContent(){
+    tabsWrap.innerHTML='';
+    INSTALL_PLATFORMS.forEach((plat)=>{
+      const tab=document.createElement('button');
+      tab.type='button';
+      tab.className='install-tab';
+      tab.setAttribute('role','tab');
+      tab.setAttribute('aria-selected', activeTab===plat.id?'true':'false');
+      tab.dataset.platform=plat.id;
+      tab.textContent=plat.label;
+      tab.addEventListener('click',()=>{
+        activeTab=plat.id;
+        renderInstallModalContent();
+      });
+      tabsWrap.appendChild(tab);
+    });
+
+    const guide=getPlatformSteps(activeTab);
+    if(guideTitle)guideTitle.textContent=guide.title;
+    if(guideSub)guideSub.textContent=guide.subtitle;
+    if(stepsList){
+      stepsList.innerHTML='';
+      guide.steps.forEach((text,idx)=>{
+        const li=document.createElement('li');
+        li.innerHTML='<span class="install-step-num" aria-hidden="true">'+(idx+1)+'</span><span>'+text+'</span>';
+        stepsList.appendChild(li);
+      });
+    }
+    syncInstallButton();
+  }
+
+  function openModal(){
+    if(statusNote)statusNote.hidden=true;
+    renderInstallModalContent();
+    modal.hidden=false;
+    requestAnimationFrame(()=>{
+      modal.classList.add('open');
+      modalClose?.focus();
+    });
+  }
+
+  function closeModal(){
+    if(modal.hidden)return;
+    modal.classList.remove('open');
+    setTimeout(()=>{ modal.hidden=true; }, 260);
+  }
+
+  async function triggerNativeInstall(){
+    if(!deferredPrompt)return false;
+    try{
+      await deferredPrompt.prompt();
+      const choice=await deferredPrompt.userChoice;
+      if(choice?.outcome==='accepted'){
+        installed=true;
+        deferredPrompt=null;
+        syncInstallButton();
+        closeModal();
+        return true;
+      }
+      deferredPrompt=null;
+      syncInstallButton();
+      return false;
+    }catch(_err){
+      return false;
+    }
+  }
+
+  window.addEventListener('beforeinstallprompt',(e)=>{
+    e.preventDefault();
+    deferredPrompt=e;
+    syncInstallButton();
+  });
+
+  window.addEventListener('appinstalled',()=>{
+    installed=true;
+    deferredPrompt=null;
+    syncInstallButton();
+    closeModal();
+  });
+
+  installBtn.addEventListener('click', async ()=>{
+    if(deferredPrompt){
+      const accepted=await triggerNativeInstall();
+      if(!accepted){
+        openModal();
+      }
+      return;
+    }
+    openModal();
+  });
+
+  nativeBtn?.addEventListener('click', async ()=>{
+    await triggerNativeInstall();
+  });
+
+  modalClose?.addEventListener('click', closeModal);
+  modalDone?.addEventListener('click', closeModal);
+  modal.addEventListener('click',(e)=>{
+    if(e.target===modal)closeModal();
+  });
+  document.addEventListener('keydown',(e)=>{
+    if(e.key==='Escape'&&!modal.hidden){
+      closeModal();
+    }
+  });
+
+  renderInstallModalContent();
 }
 
 (async function init(){
-  const music=initBgMusic();
+  initPwaInstall();
+  initBgMusic();
   populateWeeklyCitySelect();
   renderRegionTabs();
   renderWeekly({ city: selectedCity, data: null }, 'loading');
@@ -2088,7 +2468,6 @@ function initBgMusic(){
   const ldr=document.getElementById('loader');
   ldr.classList.add('out');
   setTimeout(()=>ldr.remove(),500);
-  music.showPrompt();
   setInterval(()=>load(true),10*60*1000);
   setInterval(updateTime,60*1000);
 })();

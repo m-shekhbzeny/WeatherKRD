@@ -13,6 +13,7 @@ const BLOCKED_PATHS = new Set([
   '/server.js',
   '/server.test.js',
   '/cities.test.js',
+  '/pwa.test.js',
   '/package.json',
   '/package-lock.json',
   '/bun.lock',
@@ -31,6 +32,13 @@ app.use((req, res, next) => {
     normalized.startsWith('/.')
   ) {
     return res.status(404).end();
+  }
+  if (normalized === '/sw.js') {
+    res.setHeader('Cache-Control', 'no-cache, no-store, must-revalidate');
+    res.setHeader('Service-Worker-Allowed', '/');
+  } else if (normalized === '/manifest.json') {
+    res.setHeader('Content-Type', 'application/manifest+json; charset=utf-8');
+    res.setHeader('Cache-Control', 'no-cache');
   }
   next();
 });

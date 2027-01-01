@@ -29,8 +29,35 @@ test('serves static app files and blocks internal server/config files', async ()
 
     const manifest = await request(server, '/manifest.json');
     assert.equal(manifest.status, 200);
-    assert.match(manifest.body, /"name": "ZAGORA"/);
-    assert.match(manifest.body, /Zagora_Weather_Mountain_Emblem_e2861984\.png/);
+    assert.match(manifest.headers['content-type'] || '', /manifest\+json|json/);
+    const manifestJson = JSON.parse(manifest.body);
+    assert.equal(manifestJson.id, '/');
+    assert.equal(manifestJson.short_name, 'ZAGORA');
+    assert.equal(manifestJson.start_url, '/');
+    assert.equal(manifestJson.scope, '/');
+    assert.equal(manifestJson.display, 'standalone');
+    assert.ok(manifestJson.icons.some((i) => i.sizes === '192x192' && i.purpose === 'any'));
+    assert.ok(manifestJson.icons.some((i) => i.sizes === '512x512' && i.purpose === 'any'));
+    assert.ok(manifestJson.icons.some((i) => i.sizes === '512x512' && i.purpose === 'maskable'));
+
+    const sw = await request(server, '/sw.js');
+    assert.equal(sw.status, 200);
+    assert.match(sw.headers['cache-control'] || '', /no-cache/);
+    assert.match(sw.body, /zagora-static-v1/);
+
+    const pwaInstallJs = await request(server, '/pwa-install.js');
+    assert.equal(pwaInstallJs.status, 200);
+    assert.match(pwaInstallJs.body, /detectPlatform/);
+
+    for (const iconPath of [
+      '/icons/apple-touch-icon.png',
+      '/icons/pwa-192x192.png',
+      '/icons/pwa-512x512.png',
+      '/icons/pwa-maskable-512x512.png',
+    ]) {
+      const res = await request(server, iconPath);
+      assert.equal(res.status, 200, `Expected 200 for ${iconPath}`);
+    }
 
     const logo = await request(server, '/assets/aistudio/Zagora_Weather_Mountain_Emblem_e2861984.png');
     assert.equal(logo.status, 200);
@@ -43,6 +70,9 @@ test('serves static app files and blocks internal server/config files', async ()
     assert.match(bgMusic.headers['content-type'] || '', /audio\//);
     assert.match(home.body, /Har_Kurdin_Har_Kurd_Abin_6dc5d1cc\.m4a/);
     assert.match(home.body, /<audio[^>]+id="bgMusic"[^>]+loop/);
+    assert.doesNotMatch(home.body, /id="musicPrompt"/);
+    assert.match(home.body, /id="installAppBtn"/);
+    assert.match(home.body, /apple-touch-icon\.png/);
 
     const citiesJs = await request(server, '/cities-data.js');
     assert.equal(citiesJs.status, 200);
@@ -52,6 +82,9 @@ test('serves static app files and blocks internal server/config files', async ()
 
     const serverJs = await request(server, '/server.js');
     assert.equal(serverJs.status, 404);
+
+    const pwaTestJs = await request(server, '/pwa.test.js');
+    assert.equal(pwaTestJs.status, 404);
 
     const pkgJson = await request(server, '/package.json');
     assert.equal(pkgJson.status, 404);
@@ -72,6 +105,12 @@ test('vercel.json and dist/ static build output are valid', () => {
     './dist/index.html',
     './dist/cities-data.js',
     './dist/manifest.json',
+    './dist/sw.js',
+    './dist/pwa-install.js',
+    './dist/icons/apple-touch-icon.png',
+    './dist/icons/pwa-192x192.png',
+    './dist/icons/pwa-512x512.png',
+    './dist/icons/pwa-maskable-512x512.png',
     './dist/assets/aistudio/Zagora_Weather_Mountain_Emblem_e2861984.png',
     './dist/assets/aistudio/5d0587624f1a6a6f3c2b15929e8fd681_6ead3d0c.jpg',
     './dist/assets/aistudio/Har_Kurdin_Har_Kurd_Abin_6dc5d1cc.m4a',

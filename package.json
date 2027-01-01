@@ -7,7 +7,7 @@
     "dev": "node server.js",
     "start": "node server.js",
     "build": "node scripts/build.mjs",
-    "lint": "node --check server.js && node --check scripts/build.mjs && node --check public/cities-data.js"
+    "lint": "node --check server.js && node --check scripts/build.mjs && node --check public/cities-data.js && node --check public/pwa-install.js && node --check public/sw.js"
   },
   "dependencies": {
     "express": "^5.3.0"
